@@ -10,4 +10,4 @@ if [ "$#" -ne 2 ]; then
   exit 2
 fi
 
-printf '%s-%s\n' "$1" "$2" | tr 'A-Z' 'a-z' | sed 's/^\.//; s/\./-/g; s/\+/-/g'
+printf '%s-%s\n' "$1" "$2" | tr '[:upper:]' '[:lower:]' | sed 's/^\.//; s/\./-/g; s/\+/-/g'

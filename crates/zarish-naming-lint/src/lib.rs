@@ -166,7 +166,7 @@ impl Linter {
             let parsed: Result<Value, String> = if rel.ends_with(".json") {
                 serde_json::from_str(&text).map_err(|e| e.to_string())
             } else {
-                serde_yaml_ng::from_str(&text).map_err(|e| e.to_string())
+                serde_saphyr::from_str(&text).map_err(|e| e.to_string())
             };
             match parsed {
                 Ok(doc) if doc.get("openapi").is_some() => {

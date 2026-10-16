@@ -26,6 +26,8 @@ conventional_files = [
   "README.md", "LICENSE", "SECURITY.md", "CONTRIBUTING.md", "CODE_OF_CONDUCT.md",
   "CHANGELOG.md", "AGENTS.md", "CODEOWNERS", "GOVERNANCE.md", "SUPPORT.md",
   "PULL_REQUEST_TEMPLATE.md", "REUSE.toml", "SHA256SUMS", "SHA256SUMS.sig",
+  # Governing document of this workspace (see README.md metadata table).
+  "BLUEPRINT.md",
   # Local planning document (this repo's deep-dive inventory).
   # TODO(docs): list PLAN.md in BLUEPRINT.md section 4.9 or move it out of the repo.
   "PLAN.md",

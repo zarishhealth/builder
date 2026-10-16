@@ -1,0 +1,56 @@
+# BLUEPRINT.md section 4.9: the complete list of allowed exceptions.
+# Nothing is exempt unless it is listed here. Each group says why.
+
+# GitHub-mandated repository names.
+repositories = [".github", ".github-private", "zarishhealth.github.io"]
+
+# Directories whose names are fixed by a tool or a standard.
+directories = [
+  # Rust and Tauri
+  "src", "tests", "benches", "examples", "migrations", "src-tauri", ".cargo",
+  # GitHub and the web
+  ".github", ".well-known", "node_modules",
+  # OpenCode project directory (tool-mandated, like .github/.cargo).
+  # TODO(docs): add ".opencode" to BLUEPRINT.md section 4.9 in the docs repository.
+  ".opencode",
+  # GitHub issue forms directory (upper-case is mandated by GitHub)
+  "ISSUE_TEMPLATE",
+  # FHIR IG Publisher
+  "input",
+  # REUSE
+  "LICENSES",
+]
+
+# Conventional community and project files (upper-case by long-standing convention).
+conventional_files = [
+  "README.md", "LICENSE", "SECURITY.md", "CONTRIBUTING.md", "CODE_OF_CONDUCT.md",
+  "CHANGELOG.md", "AGENTS.md", "CODEOWNERS", "GOVERNANCE.md", "SUPPORT.md",
+  "PULL_REQUEST_TEMPLATE.md", "REUSE.toml", "SHA256SUMS", "SHA256SUMS.sig",
+  # Local planning document (this repo's deep-dive inventory).
+  # TODO(docs): list PLAN.md in BLUEPRINT.md section 4.9 or move it out of the repo.
+  "PLAN.md",
+  # OpenCode skill entrypoint (tool-mandated upper-case name, like README.md).
+  "SKILL.md",
+]
+
+# Files whose names a tool requires.
+# NOTE: BLUEPRINT 4.9 lists "Rust" as an exception but does not name these files.
+# Added here so the linter can run on Rust repositories; add them to 4.9 as well.
+# opencode.jsonc is the OpenCode project configuration (tool-mandated name).
+tool_files = ["Cargo.toml", "Cargo.lock", "Dockerfile", "Makefile", "opencode.jsonc"]
+
+# Subtrees skipped entirely (directory and file checks).
+skip_globs = [
+  "LICENSES/**",
+  "input/**",
+  "assets/brand/**",
+  "profile/assets/**",
+  "**/node_modules/**",
+  "crates/*/tests/fixtures/**",
+]
+
+# Never walked.
+ignore_dirs = [".git", "target", "node_modules"]
+
+# Cargo packages that are not named zarish-*.
+packages = ["xtask"]

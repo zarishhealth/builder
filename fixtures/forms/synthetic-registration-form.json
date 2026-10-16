@@ -1,0 +1,10 @@
+{
+  "formId": "synthetic-registration",
+  "title": "Synthetic registration form",
+  "dataClass": "synthetic",
+  "fields": [
+    {"name": "givenName", "type": "string", "required": true},
+    {"name": "familyName", "type": "string", "required": true},
+    {"name": "birthDate", "type": "date", "required": true}
+  ]
+}

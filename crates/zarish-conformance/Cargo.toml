@@ -1,0 +1,33 @@
+[package]
+name = "zarish-conformance"
+description = "Standards and protocol conformance checks against a running ZarishHealth server"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lib]
+name = "zarish_conformance"
+path = "src/lib.rs"
+
+[[bin]]
+name = "zarish-conformance"
+path = "src/main.rs"
+
+[dependencies]
+clap = { workspace = true }
+regex = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+time = { workspace = true }
+ureq = { workspace = true }
+url = { workspace = true }
+zarish-naming-lint = { workspace = true }
+
+[dev-dependencies]
+
+[lints]
+workspace = true

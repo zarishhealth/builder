@@ -1,0 +1,36 @@
+name: conformance
+
+# Boots the stack from compose/ and runs zarish-conformance against it.
+# Runs only when the repository variable ZARISH_SERVER_IMAGE is set (the image does not exist yet).
+
+on:
+  pull_request:
+  schedule:
+    - cron: "37 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  conformance:
+    if: vars.ZARISH_SERVER_IMAGE != ''
+    runs-on: ubuntu-latest
+    env:
+      ZARISH_SERVER_IMAGE: ${{ vars.ZARISH_SERVER_IMAGE }}
+      ZARISH_API_ORIGIN: http://localhost:8080
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose -f compose/compose.yaml up --detach --wait
+      - run: ./scripts/run-conformance.sh
+      - if: always()
+        run: docker compose -f compose/compose.yaml logs --no-color > compose.log
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: conformance-report
+          path: |
+            conformance-report.json
+            compose.log
+      - if: always()
+        run: docker compose -f compose/compose.yaml down --volumes

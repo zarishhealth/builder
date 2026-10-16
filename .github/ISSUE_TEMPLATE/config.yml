@@ -1,0 +1,6 @@
+# Issue forms are inherited from zarishhealth/.github; this file only sets repository-specific links.
+blank_issues_enabled: false
+contact_links:
+  - name: Report a vulnerability
+    url: https://github.com/zarishhealth/builder/security/advisories/new
+    about: Do not open a public issue for security problems.

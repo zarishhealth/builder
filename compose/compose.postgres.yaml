@@ -1,0 +1,27 @@
+# Overlay for the optional central PostgreSQL store.
+# Use: docker compose -f compose/compose.yaml -f compose/compose.postgres.yaml up --wait
+
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: zarish
+      POSTGRES_USER: zarish
+      POSTGRES_PASSWORD: ${ZARISH_POSTGRES_PASSWORD:?set ZARISH_POSTGRES_PASSWORD}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U zarish -d zarish"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  server:
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      ZARISH_DATABASE_URL: postgres://zarish:${ZARISH_POSTGRES_PASSWORD}@postgres:5432/zarish
+
+volumes:
+  postgres-data:

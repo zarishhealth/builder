@@ -1,0 +1,44 @@
+name: release-evidence
+
+# Another org repository sends a repository_dispatch event (type: release-published) with
+# client_payload {"repository": "core", "tag": "v1.4.0"} after it publishes a release.
+
+on:
+  repository_dispatch:
+    types: [release-published]
+  workflow_dispatch:
+    inputs:
+      repository:
+        description: Repository name, for example core
+        required: true
+      tag:
+        description: Release tag, for example v1.4.0
+        required: true
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPOSITORY: ${{ github.event.client_payload.repository || inputs.repository }}
+      TAG: ${{ github.event.client_payload.tag || inputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./scripts/collect-evidence.sh "$REPOSITORY" "$TAG"
+      - run: ./scripts/verify-evidence.sh "releases/$(./scripts/evidence-dir-name.sh "$REPOSITORY" "$TAG")"
+      - name: Open pull request
+        run: |
+          dir="releases/$(./scripts/evidence-dir-name.sh "$REPOSITORY" "$TAG")"
+          branch="chore/0-evidence-$(basename "$dir")"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add "$dir"
+          git commit -m "chore(releases): add evidence for $REPOSITORY $TAG"
+          git push origin "$branch"
+          gh pr create --title "chore(releases): evidence for $REPOSITORY $TAG" \
+            --body "Automated release evidence. Review the checksums and attestation before merging."

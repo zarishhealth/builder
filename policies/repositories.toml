@@ -1,0 +1,24 @@
+# Repositories that naming-lint checks (BLUEPRINT.md section 5.1).
+# The naming-lint workflow reads this list with:
+#   zarish-naming-lint list-repositories --file policies/repositories.toml
+
+organization = "zarishhealth"
+
+repositories = [
+  ".github",
+  "zarishhealth.github.io",
+  "docs",
+  "core",
+  "app",
+  "api",
+  "fhir",
+  "mcp",
+  "content",
+  "deploy",
+  "distro-template",
+  "rfcs",
+  "builder",
+]
+
+# Created when the trigger in BLUEPRINT.md section 5.2 is met; keep commented until then.
+# optional = [".github-private", "terminology", "sdk", "design-system", "security"]

@@ -1,0 +1,8 @@
+sequenceDiagram
+  participant D as Device
+  participant S as Server
+  D->>S: POST /api/v1/sync-sessions
+  S-->>D: 201 syncSessionId
+  D->>S: POST changes
+  D->>S: GET changes
+  D->>S: POST completion

@@ -1,0 +1,27 @@
+# Local and CI stack: zarish-server with embedded SQLite.
+# The server image is not published yet; set ZARISH_SERVER_IMAGE to a built image.
+# Example: ZARISH_SERVER_IMAGE=ghcr.io/zarishhealth/zarish-server:0.1.0 docker compose -f compose/compose.yaml up --wait
+
+name: zarish-builder
+
+services:
+  server:
+    image: ${ZARISH_SERVER_IMAGE:?set ZARISH_SERVER_IMAGE to a zarish-server image}
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      ZARISH_LISTEN: 0.0.0.0:8080
+      ZARISH_DATA_DIR: /var/lib/zarish
+      ZARISH_PUBLIC_ORIGIN: ${ZARISH_API_ORIGIN:-http://localhost:8080}
+      ZARISH_ISSUER_MODE: embedded
+    volumes:
+      - zarish-data:/var/lib/zarish
+    # Assumes the image ships `zarish health`; adjust when the image exists.
+    healthcheck:
+      test: ["CMD", "zarish", "health", "--readyz", "http://127.0.0.1:8080/readyz"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  zarish-data:

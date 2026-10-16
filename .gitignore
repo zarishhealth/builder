@@ -1,0 +1,7 @@
+/target
+*.log
+conformance-report.json
+.env
+.env.*
+!compose/env.example
+.DS_Store

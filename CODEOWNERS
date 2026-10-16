@@ -1,0 +1,6 @@
+# Teams are defined in BLUEPRINT.md section 5.3.
+*                         @zarishhealth/maintainers
+/crates/                  @zarishhealth/maintainers @zarishhealth/core-rust
+/policies/                @zarishhealth/maintainers
+/releases/                @zarishhealth/release
+/.github/workflows/       @zarishhealth/maintainers @zarishhealth/release

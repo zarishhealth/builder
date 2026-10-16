@@ -1,0 +1,84 @@
+# Machine-readable copy of BLUEPRINT.md section 4 (naming rules).
+# Humans and zarish-naming-lint read this same file. Change the blueprint first,
+# then this file, in the same pull request.
+
+version = 1
+exceptions_file = "allowed-exceptions.toml"
+
+# 4.1 Repositories
+[repository]
+pattern = '^[a-z0-9]+(-[a-z0-9]+)*$'
+max_length = 30
+# Hyphen-separated words that must not appear in a repository name.
+forbidden_words = ["repo", "rust", "rs"]
+# A repository name must not repeat the organization name.
+forbidden_prefix = "zarishhealth-"
+# Site distributions: distro-<iso-3166-1-alpha-2>-<place>[-<nn>]
+distro_prefix = "distro-"
+distro_template_name = "distro-template"
+distro_pattern = '^distro-[a-z]{2}-[a-z0-9]+(-[a-z0-9]+)*$'
+
+# 4.2 Branches and tags
+[branch]
+patterns = [
+  '^main$',
+  '^(feat|fix|docs|chore|refactor|test)/[0-9]+-[a-z0-9]+(-[a-z0-9]+)*$',
+  '^release/[0-9]+\.[0-9]+$',
+]
+# Created by bots; their names are not ours to choose.
+allowed_prefixes = ["dependabot/", "renovate/"]
+
+[tag]
+patterns = [
+  '^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?(\+[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$',
+  '^zarish(-[a-z0-9]+)+-v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?(\+[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$',
+]
+
+# 4.3 Directories
+[directory]
+pattern = '^[a-z0-9]+(-[a-z0-9]+)*$'
+max_depth = 5
+
+# 4.4 Files
+[file]
+# Docs, config, data, scripts: kebab-case stem, one or more lowercase extensions.
+kebab = '^[a-z0-9]+(-[a-z0-9]+)*(\.[a-z0-9]+)+$'
+dotfile = '^\.[a-z0-9]+(-[a-z0-9]+)*(\.[a-z0-9]+)*$'
+rust_source = '^[a-z][a-z0-9]*(_[a-z0-9]+)*\.rs$'
+proto = '^[a-z][a-z0-9]*(_[a-z0-9]+)*\.proto$'
+sql_migration = '^[0-9]{14}_[a-z0-9]+(_[a-z0-9]+)*\.sql$'
+migration_dirs = ["migrations"]
+adr = '^[0-9]{4}-[a-z0-9]+(-[a-z0-9]+)*\.md$'
+adr_dirs = ["adr", "text"]
+# <name>.<bcp47>.md, where <name> is kebab-case or a conventional upper-case name.
+translation = '^(?P<base>.+)\.(?P<lang>[a-z]{2,3}(-[A-Za-z0-9]{2,8})*)\.md$'
+translation_base_kebab = '^[a-z0-9]+(-[a-z0-9]+)*$'
+
+# 4.6 Rust
+[rust]
+package = '^zarish(-[a-z0-9]+)*$'
+forbidden_suffixes = ["-rs", "-rust"]
+edition = "2024"
+require_toolchain_file = true
+require_rust_version = true
+
+# 4.5 URL path segments (applied to OpenAPI documents)
+[url]
+segment = '^[a-z0-9]+(-[a-z0-9]+)*$'
+path_param = '^[a-z][A-Za-z0-9]*$'
+query_param = '^[a-z][a-z0-9]*(_[a-z0-9]+)*$'
+# Literal segments after the version prefix (containment depth).
+max_depth = 2
+version_prefix = '^v[0-9]+$'
+version_prefix_root = "api"
+# Paths with their own naming rules or mandated names.
+exempt_prefixes = ["/fhir", "/.well-known", "/livez", "/readyz", "/metrics"]
+# Heuristic: a segment whose first word is a verb names an action, not a resource.
+verb_words = ["get", "create", "delete", "update", "list", "add", "remove", "set", "fetch", "do"]
+# Words that signal personal data in a URL. Segments are split on - and _, and
+# adjacent words are also joined, so `birth_date` is matched by `birthdate`.
+personal_data_words = [
+  "dob", "birthdate", "phone", "email", "nid", "passport",
+  "nationalid", "givenname", "familyname", "patientname",
+]
+openapi_globs = ["**/openapi/**/*.yaml", "**/openapi/**/*.yml", "**/openapi/**/*.json"]

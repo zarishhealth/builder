@@ -1,0 +1,21 @@
+[package]
+name = "zarish-e2e"
+description = "End-to-end scenarios across ZarishHealth components, using synthetic data only"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lib]
+name = "zarish_e2e"
+path = "src/lib.rs"
+
+[dependencies]
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+zarish-conformance = { workspace = true }
+
+[lints]
+workspace = true

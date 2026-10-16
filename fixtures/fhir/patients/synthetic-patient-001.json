@@ -1,0 +1,28 @@
+{
+  "resourceType": "Patient",
+  "meta": {
+    "tag": [
+      {
+        "system": "https://zarishhealth.github.io/fhir/CodeSystem/data-class",
+        "code": "synthetic",
+        "display": "Synthetic test data, not a real person"
+      }
+    ]
+  },
+  "identifier": [
+    {
+      "system": "https://zarishhealth.github.io/fhir/NamingSystem/synthetic-test-id",
+      "value": "synthetic-001"
+    }
+  ],
+  "active": true,
+  "name": [
+    {
+      "use": "official",
+      "family": "Testfamily",
+      "given": ["Syntheticgiven"]
+    }
+  ],
+  "gender": "other",
+  "birthDate": "1990-01-01"
+}

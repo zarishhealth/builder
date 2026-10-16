@@ -1,0 +1,9 @@
+sequenceDiagram
+  participant C as Client
+  participant S as Server
+  C->>S: GET /api/v1/sites
+  S-->>C: 401 Bearer resource_metadata
+  C->>S: GET /.well-known/oauth-protected-resource/api/v1
+  C->>S: GET /.well-known/oauth-authorization-server
+  C->>S: GET /api/v1/sites (Bearer token)
+  S-->>C: 200

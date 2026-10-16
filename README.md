@@ -10,10 +10,11 @@ provenance, test reports) for each release.
 | Item | Value |
 | --- | --- |
 | Repository | `https://github.com/zarishhealth/builder` |
+| Renamed from | `ZarishHealth-builder` (GitHub redirects the old URL; update links) |
 | Pages URL | none (not published) |
 | Raw file URL pattern | `https://raw.githubusercontent.com/zarishhealth/builder/main/<path>` |
 | Language | Rust (2024 edition, toolchain pinned in `rust-toolchain.toml`) |
-| Licence | Apache-2.0 (code), CC-BY-4.0 (docs); see `LICENSES/` and `REUSE.toml` |
+| Licence | Apache-2.0 for all files in this repo; see `LICENSES/` and `REUSE.toml` |
 | Data | synthetic only; never PHI, never secrets |
 | Governing document | `BLUEPRINT.md` v2.0.0, section 6 |
 
@@ -130,7 +131,7 @@ builder/
 │   │   ├── sbom.cdx.json
 │   │   ├── provenance.intoto.jsonl
 │   │   └── test-report.md
-│   └── v1-4-0/                            ← tag v1.4.0, dots become hyphens
+│   └── v<major>-<minor>-<patch>/          ← created per tag, e.g. tag v1.4.0 → v1-4-0
 │       └── (same files as template/)
 ├── policies/
 │   ├── naming.toml                        ← machine-readable copy of section 4 rules
@@ -147,8 +148,7 @@ builder/
 │   ├── adding-a-scenario.md
 │   └── release-evidence.md
 ├── LICENSES/
-│   ├── Apache-2.0.txt
-│   └── CC-BY-4.0.txt
+│   └── Apache-2.0.txt
 ├── .gitignore
 ├── .editorconfig
 ├── Cargo.toml                             ← [workspace]
@@ -268,11 +268,3 @@ files from `zarishhealth/.github` where one exists.
 Skeleton only. Build order: `zarish-naming-lint` first (it protects every other
 repository), then `zarish-conformance`, then `zarish-e2e`, then release
 evidence automation.
-
----
-
-**Made with ❤️ for the Global Health Community**
-
-*zarishhealth — Digital Public Infrastructure for Healthcare*
-
----

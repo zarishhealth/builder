@@ -1,0 +1,8 @@
+flowchart LR
+  staff[Clinic staff] --> app[app: Tauri shell]
+  app --> server[zarish-server]
+  server --> fhir[/fhir/]
+  server --> api[/api/v1/]
+  server --> mcp[/mcp/]
+  server <--> peer[Other site servers]
+  server -.-> hq[(Central PostgreSQL)]

@@ -1,0 +1,5 @@
+{
+  "dataClass": "synthetic",
+  "description": "An empty change batch; the Protobuf encoding of an empty batch is zero bytes.",
+  "changes": []
+}

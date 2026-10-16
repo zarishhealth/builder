@@ -1,0 +1,12 @@
+flowchart TB
+  subgraph clinic[Clinic LAN]
+    app[app] --> server[zarish-server]
+    server --> sqlite[(SQLite)]
+    server --> mcpsrv[MCP servers]
+  end
+  subgraph public[GitHub Pages]
+    ig[Implementation Guide]
+    problems[Problem types]
+    secTxt[security.txt]
+  end
+  server -. optional .-> hq[(PostgreSQL at HQ)]

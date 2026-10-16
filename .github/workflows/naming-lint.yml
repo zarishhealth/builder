@@ -1,0 +1,45 @@
+name: naming-lint
+
+# Lints every repository listed in policies/repositories.toml against BLUEPRINT.md section 4.
+
+on:
+  pull_request:
+  schedule:
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs:
+      repositories: ${{ steps.list.outputs.repositories }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: list
+        run: |
+          echo "repositories=$(cargo run --quiet --locked -p zarish-naming-lint -- list-repositories --file policies/repositories.toml)" >> "$GITHUB_OUTPUT"
+
+  lint:
+    needs: list
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        repository: ${{ fromJSON(needs.list.outputs.repositories) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: zarishhealth/${{ matrix.repository }}
+          path: checkouts/${{ matrix.repository }}
+          fetch-depth: 0
+          # Branch and tag names are read from the checkout's refs.
+      - run: |
+          cargo run --quiet --locked -p zarish-naming-lint -- check \
+            --repo "checkouts/${{ matrix.repository }}" \
+            --name "${{ matrix.repository }}" \
+            --config policies/naming.toml \
+            --git-refs

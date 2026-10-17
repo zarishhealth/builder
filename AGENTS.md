@@ -13,7 +13,7 @@ shellcheck scripts/*.sh   # CI runs this; scripts are POSIX sh, kebab-case names
 cargo deny check           # licences/advisories/bans per deny.toml
 ```
 
-- Toolchain is pinned in `rust-toolchain.toml` (1.97.0); `rustup` installs it on first use. MSRV 1.97.
+- Toolchain is pinned in `rust-toolchain.toml` (1.99.1); `rustup` installs it on first use. MSRV 1.99.
 - Focused: `cargo test -p zarish-e2e`, `cargo run -p zarish-naming-lint -- check --repo .`.
 - No `unwrap`/`expect` outside tests (`clippy.toml` allows them in tests only; CI denies warnings).
 

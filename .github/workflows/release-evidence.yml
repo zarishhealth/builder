@@ -19,9 +19,13 @@ permissions:
   contents: write
   pull-requests: write
 
+concurrency:
+  group: release-evidence-${{ github.event.client_payload.repository || inputs.repository }}-${{ github.event.client_payload.tag || inputs.tag }}
+  cancel-in-progress: false
+
 jobs:
   evidence:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       GH_TOKEN: ${{ github.token }}
       REPOSITORY: ${{ github.event.client_payload.repository || inputs.repository }}

@@ -8,10 +8,14 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: e2e-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   e2e:
     if: vars.ZARISH_SERVER_IMAGE != ''
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       ZARISH_SERVER_IMAGE: ${{ vars.ZARISH_SERVER_IMAGE }}
       ZARISH_API_ORIGIN: http://localhost:8080

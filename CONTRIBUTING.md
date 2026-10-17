@@ -22,7 +22,7 @@ cargo test --workspace --locked
 
 ## Rules
 
-- Branches: `feat/<issue>-<slug>`, `fix/…`, `docs/…`, `chore/…`, `refactor/…`, `test/…`.
+- Branches: `<type>/<slug>` where `<type>` is `feat`, `fix`, `docs`, `chore`, `refactor` or `test`; a leading issue number is allowed (`feat/142-sync-conflict-queue`).
 - Commits: Conventional Commits, for example `feat(naming-lint): reject uppercase directories`.
 - New naming rule: add it to `policies/naming.toml`, add a failing and a passing test, and list it in
   `docs/adding-a-rule.md`'s table in the same change.

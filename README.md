@@ -257,7 +257,7 @@ files from `zarishhealth/.github` where one exists.
 
 ## 8. Contributing
 
-- Branches: `feat/<issue>-<slug>`, `fix/…`, `docs/…`, `chore/…`.
+- Branches: `<type>/<slug>` (an issue number may prefix the slug, e.g. `feat/142-sync-conflict-queue`).
 - Commits: Conventional Commits, for example `feat(naming-lint): reject uppercase directories`.
 - A new rule needs a failing fixture, a passing fixture and a line in `policies/`.
 - A new scenario needs synthetic fixtures and must not need network access.

@@ -28,4 +28,6 @@ The blueprint (§4, lives in the `docs` repo, not here) first, then `policies/na
 - `releases/` is append-only: never edit a merged directory; corrections are new files via a new PR. Directory name is `<repo>-<tag>` with dots→hyphens and leading dot dropped (e.g. `core-v1-4-0`) — use `scripts/evidence-dir-name.sh <repo> <tag>`, not the old `vX-Y-Z/` sketch in `README.md`.
 - Naming enforced here, not just documented: crates `zarish-<domain>` (no `-rust`/`-rs`), Rust files `snake_case.rs`, everything else lowercase kebab-case. Config keys: JSON `camelCase`, YAML/TOML `snake_case`.
 - `naming-lint` exit codes: 0 pass, 1 violations, 2 tool error. `conformance` `--mcp-card-path` 404 reports `skip` (card location unsettled).
+- `cargo deny` treats version-less path deps as wildcards (`bans wildcards = deny`): every entry in `[workspace.dependencies]` needs `version`, even `{ path = ... }` ones.
+- No `serde_yaml_ng` (pulls unmaintained `unsafe-libyaml`, RUSTSEC-2024-0449, denied by `cargo deny`): parse YAML via `serde-saphyr`.
 - Env files: copy `compose/env.example` to untracked `.env.local`, never commit the copy; `.env*` is unreadable to agents per `opencode.jsonc`. `git push`, `gh run/release`, and `releases/v*/**` edits require asking.

@@ -31,13 +31,20 @@ jobs:
         repository: ${{ fromJSON(needs.list.outputs.repositories) }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
-        with:
-          repository: zarishhealth/${{ matrix.repository }}
-          path: checkouts/${{ matrix.repository }}
-          fetch-depth: 0
-          # Branch and tag names are read from the checkout's refs.
-      - run: |
+      # Most org repositories do not exist yet; clone the target only when it
+      # does, otherwise report a skip instead of failing the job.
+      - id: target
+        run: |
+          if gh repo view "zarishhealth/${{ matrix.repository }}" --json name --jq .name >/dev/null; then
+            gh repo clone "zarishhealth/${{ matrix.repository }}" "checkouts/${{ matrix.repository }}"
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - if: steps.target.outputs.present == 'true'
+        run: |
           cargo run --quiet --locked -p zarish-naming-lint -- check \
             --repo "checkouts/${{ matrix.repository }}" \
             --name "${{ matrix.repository }}" \

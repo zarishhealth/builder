@@ -23,7 +23,7 @@ pub fn check_branch(name: &str, cfg: &Config, c: &Compiled) -> Option<Violation>
             format!("refs/heads/{name}"),
             format!("branch `{name}` does not follow the branch naming rules"),
         )
-        .with_hint("main, release/<major>.<minor>, or <feat|fix|docs|chore|refactor|test>/<issue>-<slug>"),
+        .with_hint("main, release/<major>.<minor>, or <feat|fix|docs|chore|refactor|test>/<slug> (an issue number may prefix the slug)"),
     )
 }
 
@@ -94,6 +94,8 @@ mod tests {
             "main",
             "feat/142-sync-conflict-queue",
             "fix/7-typo",
+            "feat/sync",
+            "chore/m-01-rename-builder",
             "release/1.2",
             "dependabot/cargo/serde-1.0.200",
         ] {
@@ -102,7 +104,8 @@ mod tests {
         for bad in [
             "master",
             "Feature/x",
-            "feat/sync",
+            "feat/",
+            "feat/Sync",
             "feat/12_sync",
             "release/v1",
             "feat/12-Sync",

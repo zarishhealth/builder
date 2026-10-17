@@ -17,7 +17,7 @@ jobs:
       ZARISH_API_ORIGIN: http://localhost:8080
       ZARISH_E2E_TOKEN: ${{ secrets.ZARISH_E2E_TOKEN }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: docker compose -f compose/compose.yaml up --detach --wait
       - run: cargo test --locked -p zarish-e2e -- --nocapture
       - if: always()

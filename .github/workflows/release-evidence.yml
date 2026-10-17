@@ -27,7 +27,7 @@ jobs:
       REPOSITORY: ${{ github.event.client_payload.repository || inputs.repository }}
       TAG: ${{ github.event.client_payload.tag || inputs.tag }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: ./scripts/collect-evidence.sh "$REPOSITORY" "$TAG"
       - run: ./scripts/verify-evidence.sh "releases/$(./scripts/evidence-dir-name.sh "$REPOSITORY" "$TAG")"
       - name: Open pull request

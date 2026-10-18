@@ -8,6 +8,8 @@ repositories = [".github", ".github-private", "zarishhealth.github.io"]
 directories = [
   # Rust and Tauri
   "src", "tests", "benches", "examples", "migrations", "src-tauri", ".cargo",
+  # SQLx offline query data (BLUEPRINT 4.9 names the SQLx layout; this is the name).
+  ".sqlx",
   # GitHub and the web
   ".github", ".well-known", "node_modules",
   # OpenCode project directory (tool-mandated, like .github/.cargo).

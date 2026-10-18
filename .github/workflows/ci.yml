@@ -4,6 +4,7 @@ on:
   pull_request:
   push:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -20,8 +21,31 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      # rust-toolchain.toml pins the exact toolchain; rustup installs it on first use.
-      - run: rustup show
+      # rust-toolchain.toml pins the exact toolchain. `rustup toolchain install`
+      # with no argument installs the active toolchain, so the version is read
+      # from the file and never duplicated here.
+      - name: Install the pinned toolchain
+        run: |
+          rustup toolchain install --no-self-update
+          rustc -vV
+          cargo -vV
+          rustup show active-toolchain
+      - name: Assert the pinned toolchain is active
+        run: |
+          pinned="$(sed -n 's/^channel *= *"\(.*\)"/\1/p' rust-toolchain.toml)"
+          if [ -z "$pinned" ]; then
+            echo "::error::could not read 'channel' from rust-toolchain.toml"
+            exit 1
+          fi
+          active="$(rustup show active-toolchain | cut -d' ' -f1)"
+          echo "rust-toolchain.toml pins '${pinned}'; active toolchain is '${active}'"
+          case "$active" in
+            "$pinned" | "$pinned"-*) ;;
+            *)
+              echo "::error::active toolchain '${active}' does not match the pin '${pinned}'"
+              exit 1
+              ;;
+          esac
       - run: cargo fmt --all --check
       - run: cargo clippy --workspace --all-targets --locked -- -D warnings
       - run: cargo test --workspace --locked

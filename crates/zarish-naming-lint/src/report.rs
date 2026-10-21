@@ -151,6 +151,7 @@ pub const RULES: &[(&str, &str)] = &[
     ("NL-FILE-005", "Protobuf file is snake_case.proto (4.4)"),
     ("NL-FILE-006", "Translation file is <name>.<bcp47>.md (4.4)"),
     ("NL-FILE-007", "No two files in a directory differ only by letter case"),
+    ("NL-FILE-008", "MCP tool schema is <tool_name>.schema.json (4.4)"),
     ("NL-LIC-001", "Exactly one LICENSE file at the repository root (15)"),
     (
         "NL-URL-001",

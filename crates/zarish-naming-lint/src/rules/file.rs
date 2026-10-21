@@ -30,6 +30,25 @@ pub fn check(rel: &str, cfg: &Config, c: &Compiled) -> Vec<Violation> {
         }
     }
 
+    // MCP tool schemas are named after the tool, so they are snake_case (4.4, 10.1).
+    let in_path = |dirs: &[String]| {
+        dirs.iter()
+            .any(|d| parent_path == d.as_str() || parent_path.ends_with(&format!("/{d}")))
+    };
+    if name.ends_with(".schema.json") && in_path(&f.mcp_schema_dirs) {
+        if !c.file_mcp_schema.is_match(name) {
+            return vec![
+                Violation::error(
+                    "NL-FILE-008",
+                    rel,
+                    "MCP tool schemas are <tool_name>.schema.json, snake_case after the tool name",
+                )
+                .with_hint("example: fhir_search_resources.schema.json"),
+            ];
+        }
+        return Vec::new();
+    }
+
     match ext {
         "rs" => {
             if !c.file_rust.is_match(name) {
@@ -211,6 +230,8 @@ mod tests {
             ".github/workflows/ci.yml",
             ".github/workflows/reusable-rust-ci.yml",
             "api/json-schema/clinical-form.schema.json",
+            "api/mcp/tools/fhir_search_resources.schema.json",
+            "api/mcp/tools/terminology_lookup_code.schema.json",
             "releases/v1-4-0/SHA256SUMS",
             "releases/v1-4-0/sbom.cdx.json",
             "releases/v1-4-0/provenance.intoto.jsonl",
@@ -232,6 +253,8 @@ mod tests {
         assert_eq!(run("src/ConflictQueue.rs"), ["NL-FILE-002"]);
         assert_eq!(run("src/conflict-queue.rs"), ["NL-FILE-002"]);
         assert_eq!(run("proto/Sync.proto"), ["NL-FILE-005"]);
+        assert_eq!(run("api/mcp/tools/fhir-search-resources.schema.json"), ["NL-FILE-008"]);
+        assert_eq!(run("api/mcp/tools/fhir_search_resources.json"), ["NL-FILE-001"]);
         assert_eq!(run("migrations/001_init.sql"), ["NL-FILE-003"]);
         assert_eq!(run("docs/adr/7-use-uuidv7.md"), ["NL-FILE-004"]);
         assert_eq!(run("CODE_OF_CONDUCT_bn.md"), ["NL-FILE-001"]);

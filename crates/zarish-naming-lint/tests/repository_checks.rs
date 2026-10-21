@@ -39,9 +39,25 @@ fn a_well_named_repository_passes() {
     write(r, "docs/adr/0007-use-uuidv7.md", "");
     write(r, ".github/workflows/ci.yml", "");
     write(r, "CODE_OF_CONDUCT.bn.md", "");
+    write(r, "mcp/tools/fhir_search_resources.schema.json", "{}");
     let report = linter().lint_repository(r, "core", &Options::default()).expect("lint");
     assert!(report.violations.is_empty(), "{}", report.to_text());
     assert!(report.checked_files >= 9);
+}
+
+#[test]
+fn mcp_tool_schemas_are_named_after_the_tool() {
+    let dir = tempdir().expect("tempdir");
+    let r = dir.path();
+    write(r, "README.md", "x");
+    write(r, "mcp/tools/fhir_search_resources.schema.json", "{}");
+    let report = linter().lint_repository(r, "api", &Options::default()).expect("lint");
+    assert!(report.violations.is_empty(), "{}", report.to_text());
+
+    // The same file in kebab-case is rejected: under `mcp/tools` the name must match the tool.
+    write(r, "mcp/tools/fhir-search-resources.schema.json", "{}");
+    let report = linter().lint_repository(r, "api", &Options::default()).expect("lint");
+    assert_eq!(rules_of(&report), ["NL-FILE-008"], "{}", report.to_text());
 }
 
 #[test]

@@ -50,6 +50,10 @@ sql_migration = '^[0-9]{14}_[a-z0-9]+(_[a-z0-9]+)*\.sql$'
 migration_dirs = ["migrations"]
 adr = '^[0-9]{4}-[a-z0-9]+(-[a-z0-9]+)*\.md$'
 adr_dirs = ["adr", "text"]
+# MCP tool schemas: <tool_name>.schema.json, snake_case because the file is named
+# after the tool (4.4, 4.9, 10.1). <domain>_<verb>_<noun> is at least three segments.
+mcp_tool_schema = '^[a-z][a-z0-9]*(_[a-z0-9]+){2,}\.schema\.json$'
+mcp_schema_dirs = ["mcp/tools"]
 # <name>.<bcp47>.md, where <name> is kebab-case or a conventional upper-case name.
 translation = '^(?P<base>.+)\.(?P<lang>[a-z]{2,3}(-[A-Za-z0-9]{2,8})*)\.md$'
 translation_base_kebab = '^[a-z0-9]+(-[a-z0-9]+)*$'

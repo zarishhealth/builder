@@ -15,10 +15,10 @@
 | Item | Value |
 |---|---|
 | Branch | `* main 693ebf6 [origin/main] Update README.md` |
-| Log (all) | `693ebf6 Update README.md`, `4a94c7a Initial commit` (both 2026-10-14, `Mohammad Ariful ISLAM <code.and.brain@gmail.com>`) |
+| Log (all) | `693ebf6 Update README.md`, `4a94c7a Initial commit` (both 2026-10-14) |
 | Tags | none (`git tag` empty) |
 | Stash | empty |
-| `.git/config` | `remote origin = https://github.com/zarishhealth/builder.git`, `branch.main.merge=refs/heads/main`, user `arwazarish <zarishsphere@gmail.com>` |
+| `.git/config` | `remote origin = https://github.com/zarishhealth/builder.git`, `branch.main.merge=refs/heads/main`, user `arwazarish` |
 | `git diff --stat` | `README.md | 16 ++++------------` only tracked modification |
 | `git diff README.md` | +`Renamed from ZarishHealth-builder` row; Licence `Apache-2.0 (code), CC-BY-4.0 (docs)` → `Apache-2.0 for all files`; skeleton `v1-4-0` → `v<major>-<minor>-<patch>`; `LICENSES/ Apache-2.0+CC-BY-4.0` → `Apache-2.0 only`; deletes `Made with ❤️` footer |
 | `git status -sb` | `## main...origin/main`, `M README.md`, `??` on 27 top-level paths (see 1.3) |

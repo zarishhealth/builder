@@ -47,8 +47,9 @@ skip_globs = [
   "crates/*/tests/fixtures/**",
 ]
 
-# Never walked.
-ignore_dirs = [".git", "target", "node_modules"]
+# Never walked: generated output and vendored dependencies, not repository content.
+# The linter does not read `.gitignore`, so a generated directory must be listed here.
+ignore_dirs = [".git", "target", "node_modules", "build", ".docusaurus"]
 
 # Cargo packages that are not named zarish-*.
 packages = ["xtask"]

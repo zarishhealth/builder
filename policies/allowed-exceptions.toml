@@ -43,10 +43,6 @@ tool_files = ["Cargo.toml", "Cargo.lock", "Dockerfile", "Makefile", "opencode.js
 skip_globs = [
   "LICENSES/**",
   "input/**",
-  # TEMPORARY: the copy of the brand kit inside `.github` is deleted once the
-  # brand-kit migration publishes the website mirror. Remove this line in the same
-  # change; `brand-kit` itself is linted with no exception.
-  "profile/assets/**",
   "**/node_modules/**",
   "crates/*/tests/fixtures/**",
 ]

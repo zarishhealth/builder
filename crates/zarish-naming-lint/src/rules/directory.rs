@@ -87,10 +87,8 @@ mod tests {
 
     #[test]
     fn skipped_subtrees_are_not_checked() {
-        // TEMPORARY: the copy of the brand kit inside `.github` is deleted by the
-        // brand-kit migration. `brand-kit` itself is linted with no skip.
-        assert!(run("profile/assets/Some_Dir").is_empty());
         assert!(run("LICENSES/Sub").is_empty());
+        assert!(run("input/Some_Dir").is_empty());
     }
 
     #[test]

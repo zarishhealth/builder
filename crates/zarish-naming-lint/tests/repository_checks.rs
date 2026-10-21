@@ -79,8 +79,7 @@ fn case_collisions_and_skipped_trees() {
     let r = dir.path();
     write(r, "docs/notes.md", "x");
     write(r, "docs/Notes.md", "x");
-    // `profile/assets/**` is the one remaining skip glob (brand-kit migration).
-    write(r, "profile/assets/Some_File.PNG", "x");
+    write(r, "input/Some_File.PNG", "x");
     write(r, "target/debug/Whatever.rs", "x");
     write(r, "node_modules/Pkg/Index.js", "x");
     let report = linter().lint_repository(r, "docs", &Options::default()).expect("lint");
@@ -90,7 +89,7 @@ fn case_collisions_and_skipped_trees() {
         !report
             .violations
             .iter()
-            .any(|v| v.path.contains("profile/assets") || v.path.contains("target") || v.path.contains("node_modules")),
+            .any(|v| v.path.contains("input/") || v.path.contains("target") || v.path.contains("node_modules")),
         "{}",
         report.to_text()
     );

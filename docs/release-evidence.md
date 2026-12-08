@@ -8,7 +8,8 @@ Evidence is created after another organization repository publishes a release.
 2. `scripts/collect-evidence.sh <repository> <tag>` downloads the release assets, writes `SHA256SUMS`,
    copies the CycloneDX SBOM and the provenance attestation when the release has them, and lists
    anything missing in `evidence.md`.
-3. `scripts/verify-evidence.sh releases/<directory>` checks the shape.
+3. `scripts/verify-evidence.sh releases/<directory>` checks the required files and checksum-line shape,
+   and rejects incomplete `pending` approval or test-result placeholders.
 4. The workflow opens a pull request. A person from the `release` team fills in "Approved by" and the
    test report, then merges.
 

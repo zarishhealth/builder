@@ -17,6 +17,14 @@ for file in evidence.md SHA256SUMS test-report.md; do
   fi
 done
 
+# A collected release is not complete while approval or test results are placeholders.
+for file in evidence.md test-report.md; do
+  if [ -s "$dir/$file" ] && grep -Eiq '(^|[[:space:]:-])pending([[:space:]]|$)' "$dir/$file"; then
+    echo "placeholder pending value found: $dir/$file" >&2
+    status=1
+  fi
+done
+
 if [ -s "$dir/SHA256SUMS" ] && grep -Evq '^[0-9a-f]{64}  [^ ]' "$dir/SHA256SUMS"; then
   echo "SHA256SUMS has a line that is not '<sha256>  <file>'" >&2
   status=1
